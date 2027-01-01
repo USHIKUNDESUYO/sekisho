@@ -1,12 +1,32 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#12263f",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sekisho-98982533733.asia-northeast1.run.app"),
   title: "SEKISHO（関所） — AIは承認しない。反証だけを返すデプロイ関所",
   description:
     "監査の規律をDevOpsへ。番人と目付の二段Geminiエージェントが証拠アンカー付きの反証だけを返し、人間が全反証を裁いて初めて通行手形（ハッシュチェーン証跡）が発行され、CI/CDゲートが開く。",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "SEKISHO",
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icon-192.png",
+  },
   openGraph: {
     title: "SEKISHO（関所） — AIは、承認しない。",
     description: "反証だけを返すデプロイ関所。人間が全反証を裁いて、はじめてCI/CDの関が開く。",
